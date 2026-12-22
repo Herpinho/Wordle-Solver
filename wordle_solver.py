@@ -147,4 +147,4 @@ if __name__ == "__main__":
             solver = WordleSolver()
             game_ai(solver)
         case 4:
-            reset_ai()
+            reset_ai(WordleSolver())

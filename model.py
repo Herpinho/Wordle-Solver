@@ -37,8 +37,8 @@ class WordleSolver:
             
         self.possible_guesses = np.ones(len(answer_list), dtype=bool)
         self.guessed_words = set()
-        words_int = np.array([[ord(letter) - 97 for letter in word] for word in word_list], dtype=np.int8)
-        self.weight_indices = (words_int * 5) + np.arange(5, dtype=np.int8)
+        words_int = np.array([[ord(letter) - 97 for letter in word] for word in word_list], dtype=np.int16)
+        self.weight_indices = (words_int * 5) + np.arange(5, dtype=np.int16)
         self.unique_factors = np.array([len(set(w)) / 5.0 for w in word_list]).reshape(-1, 1)
         self.ans_indices_in_full_list = np.array([word_to_index[answer] for answer in answer_list])
         self.pairs_indices = np.zeros((len(word_list), 4), dtype=int)

@@ -1,6 +1,6 @@
 # Wordle Solver
 
-**A Wordle bot that learned which letters to play by playing millions of games against itself.** On all 2,315 original Wordle answers, the trained model wins 99.1% of games, in 3.72 guesses on average.
+**A Wordle bot that learned which letters to play by playing millions of games against itself.** On all 2,315 original Wordle answers, the trained model wins 99.0% of games, in 3.72 guesses on average.
 
 ```
 TYING   salet → crony → tying
@@ -24,17 +24,17 @@ With the weights in this repo, over every answer:
 
 | Guesses | 1 | 2 | 3 | 4 | 5 | 6 | Lost |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Games | 0 | 138 | 880 | 902 | 306 | 68 | 21 |
+| Games | 0 | 138 | 880 | 909 | 299 | 66 | 23 |
 
-That is 2,294 wins out of 2,315 (99.1%), and 3.72 guesses on average when a loss counts as 7.
+That is 2,292 wins out of 2,315 (99.0%), and 3.72 guesses on average when a loss counts as 7.
 
 ## Run it
 
-You need Python 3.10 or newer and NumPy 1.x. With NumPy 2 the solver stops with an `OverflowError`, because the letter-position indices are stored as `int8`.
+You need Python 3.10 or newer and NumPy.
 
 ```bash
-pip install "numpy<2"
-python wordle_solver.py   # 1) benchmark  2) train  3) watch it play
+pip install numpy
+python wordle_solver.py   # 1) benchmark  2) train  3) watch it play  4) new generation
 python wordle.py          # play it yourself in the terminal
 python mass_gens.py       # train generations from scratch, keep the best ones
 ```
